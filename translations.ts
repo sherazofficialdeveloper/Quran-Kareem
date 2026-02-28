@@ -1,5 +1,5 @@
 
-export type Language = 'en' | 'ur' | 'ar';
+export type Language = 'en' | 'ur' | 'ar' | 'hi';
 
 const en = {
   dir: 'ltr',
@@ -901,11 +901,40 @@ const ur: typeof en = {
   }
 };
 
+const hi: typeof en = {
+  ...en,
+  dir: 'ltr',
+  logo: 'कुरान करीम',
+  nav: {
+    home: 'होम',
+    courses: 'कोर्स',
+    about: 'हमारे बारे में',
+    blog: 'ब्लॉग',
+    contact: 'संपर्क करें',
+  },
+  hero: {
+    ...en.hero,
+    badge: '#1 ऑनलाइन कुरान संस्थान',
+    title: 'अपनी कुरान यात्रा को बदलें',
+    subtitle: 'कुरान करीम से जुड़ें और व्यक्तिगत एक-से-एक ऑनलाइन कक्षाओं के माध्यम से प्रमाणित इजाज़ाह शिक्षकों के साथ कुरान पाठ, तजवीद और इस्लामी अध्ययन में महारत हासिल करें।',
+    ctaPrimary: 'नि:शुल्क परीक्षण शुरू करें',
+    ctaSecondary: 'कोर्स देखें',
+  },
+  footer: {
+    ...en.footer,
+    quickLinks: 'त्वरित लिंक',
+    courseLinks: 'हमारे कोर्स',
+    languages: 'भाषाएं',
+    copyright: '© 2024 कुरान करीम संस्थान। सर्वाधिकार सुरक्षित।'
+  }
+};
+
 export const translations: Record<Language, typeof en> = {
   en: en,
   ur: ur,
   ar: {
     ...en,
     dir: 'rtl',
-  }
+  },
+  hi: hi
 };

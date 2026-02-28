@@ -60,6 +60,7 @@ const Footer: React.FC<FooterProps> = ({ translations: t, onLangChange }) => {
               <button onClick={() => onLangChange('en')} className="text-white/60 hover:text-[#D4AF37] transition-all text-lg text-left">English</button>
               <button onClick={() => onLangChange('ur')} className="text-white/60 hover:text-[#D4AF37] transition-all text-2xl text-left font-amiri">اردو</button>
               <button onClick={() => onLangChange('ar')} className="text-white/60 hover:text-[#D4AF37] transition-all text-2xl text-left font-amiri">العربية</button>
+              <button onClick={() => onLangChange('hi')} className="text-white/60 hover:text-[#D4AF37] transition-all text-lg text-left">Hindi (हिंदी)</button>
             </div>
           </div>
         </div>

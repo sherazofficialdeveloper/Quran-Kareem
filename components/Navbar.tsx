@@ -23,6 +23,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentLang, onLangChange, translations
     en: 'English',
     ur: 'Urdu',
     ar: 'Arabic',
+    hi: 'Hindi',
   };
 
   const simplifiedCourses = [
@@ -74,7 +75,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentLang, onLangChange, translations
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-6 lg:space-x-8">
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
             <button onClick={() => onNavigate('home')} className={navItemClass('home')}>{t.nav.home}</button>
 
             {/* Courses Dropdown (Click Based) */}
@@ -114,7 +115,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentLang, onLangChange, translations
             <button onClick={() => onNavigate('contact')} className={navItemClass('contact')}>{t.nav.contact}</button>
 
             {/* Language Selector */}
-            <div className="relative" ref={langMenuRef}>
+            <div className="relative hidden lg:block" ref={langMenuRef}>
               <button 
                 onClick={() => setIsLangOpen(!isLangOpen)} 
                 className="flex items-center gap-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-4 py-2 rounded-full text-xs text-white hover:bg-[#D4AF37]/20 transition-all uppercase font-bold tracking-widest"
@@ -137,14 +138,16 @@ const Navbar: React.FC<NavbarProps> = ({ currentLang, onLangChange, translations
               )}
             </div>
 
-             <a href="https://wa.me/923030713623" target="_blank" rel="noopener noreferrer">
-             <button onClick={() => onNavigate('contact')} className="bg-[#D4AF37] hidden xl:block text-[#052e1b] px-6 py-2.5 rounded-full font-bold text-sm hover:bg-white transition-all uppercase tracking-widest shadow-lg">
-              Whatsapp
-              </button></a>
+           <a 
+            href="https://wa.me/923030713623" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="block w-full sm:w-auto">  <button className="md:hidden xl:block bg-[#D4AF37] text-[#052e1b] px-6 py-2.5 rounded-full font-bold text-sm hover:bg-white transition-all uppercase tracking-widest shadow-lg">
+              Whatsapp</button> </a>
           </div>
 
           {/* Mobile Menu Toggle Button */}
-          <div className="lg:hidden flex items-center gap-2">
+          <div className="md:hidden flex items-center gap-2">
             <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-[#D4AF37] p-2 bg-[#D4AF37]/10 rounded-lg">
               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">{isMenuOpen ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /> : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />}</svg>
             </button>
@@ -154,7 +157,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentLang, onLangChange, translations
       
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-[#052e1b] border-t border-[#D4AF37]/20 px-4 py-8 space-y-6 animate-fade-up shadow-2xl max-h-screen overflow-y-auto">
+        <div className="md:hidden bg-[#052e1b] border-t border-[#D4AF37]/20 px-4 py-8 space-y-6 animate-fade-up shadow-2xl max-h-screen overflow-y-auto">
            {/* Navigation Links */}
            <div className="space-y-2">
               <button onClick={() => { onNavigate('home'); setIsMenuOpen(false); }} className={`block w-full text-left py-3 px-4 rounded-xl uppercase font-bold text-sm ${currentPage === 'home' ? 'bg-[#D4AF37] text-[#052e1b]' : 'text-white/80'}`}>{t.nav.home}</button>
@@ -197,12 +200,12 @@ const Navbar: React.FC<NavbarProps> = ({ currentLang, onLangChange, translations
 
            {/* Enroll Now Mobile Button */}
            <div className="pt-6">
-               <a href="https://wa.me/923030713623" target="_blank" rel="noopener noreferrer"><button 
+              <button 
                 onClick={() => { onNavigate('contact'); setIsMenuOpen(false); }}
                 className="w-full py-5 bg-[#D4AF37] text-[#052e1b] rounded-2xl font-black uppercase tracking-[0.2em] shadow-xl text-lg animate-pulse"
               >
-                Whatsapp
-              </button></a>
+                Enroll Now
+              </button>
            </div>
         </div>
       )}
